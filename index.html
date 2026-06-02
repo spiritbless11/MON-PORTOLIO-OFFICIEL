@@ -15,7 +15,7 @@
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Source+Sans+3:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -3487,6 +3487,190 @@
             color: var(--gold-accent);
             font-size: 0.85rem;
         }
+
+        /* ============================================
+           TECH COCKPIT & GLASSMORPHISM OVERHAUL
+           ============================================ */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+        }
+
+        h1, h2, h3, h4, h5, h6, 
+        .loader-logo span, .loader-text, 
+        .nav-logo-text, .nav-logo-icon, 
+        .section-title, .stat-number, 
+        .profile-name, .about-floating-number,
+        .service-title, .portfolio-title,
+        .testimonial-quote, .testimonial-name,
+        .contact-form-title, .devis-title, 
+        .modal-title, .first-name, .last-name {
+            font-family: 'Outfit', sans-serif !important;
+            letter-spacing: -0.02em;
+        }
+
+        /* Glassmorphism Unified Skins */
+        .stat-card, 
+        .profile-card-premium, 
+        .service-card, 
+        .portfolio-card, 
+        .testimonial-card, 
+        .devis-card, 
+        .contact-info-card, 
+        .contact-form-card,
+        .cyber-terminal {
+            background: rgba(255, 255, 255, 0.02) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25) !important;
+            border-radius: 24px !important;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            overflow: hidden;
+            position: relative;
+        }
+
+        [data-theme="light"] .stat-card,
+        [data-theme="light"] .profile-card-premium,
+        [data-theme="light"] .service-card,
+        [data-theme="light"] .portfolio-card,
+        [data-theme="light"] .testimonial-card,
+        [data-theme="light"] .devis-card,
+        [data-theme="light"] .contact-info-card,
+        [data-theme="light"] .contact-form-card,
+        [data-theme="light"] .cyber-terminal {
+            background: rgba(0, 31, 107, 0.03) !important;
+            border: 1px solid rgba(0, 31, 107, 0.08) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 31, 107, 0.06) !important;
+            color: var(--text-primary) !important;
+        }
+
+        /* Interactive Hover Glows */
+        .stat-card:hover, 
+        .profile-card-premium:hover, 
+        .service-card:hover, 
+        .portfolio-card:hover, 
+        .testimonial-card:hover, 
+        .devis-card:hover, 
+        .contact-info-card:hover, 
+        .contact-form-card:hover,
+        .cyber-terminal:hover {
+            transform: translateY(-8px) scale(1.01) !important;
+            border-color: rgba(245, 196, 0, 0.5) !important;
+            box-shadow: 0 16px 40px 0 rgba(245, 196, 0, 0.18) !important;
+        }
+
+        [data-theme="light"] .stat-card:hover,
+        [data-theme="light"] .profile-card-premium:hover,
+        [data-theme="light"] .service-card:hover,
+        [data-theme="light"] .portfolio-card:hover,
+        [data-theme="light"] .testimonial-card:hover,
+        [data-theme="light"] .devis-card:hover,
+        [data-theme="light"] .contact-info-card:hover,
+        [data-theme="light"] .contact-form-card:hover,
+        [data-theme="light"] .cyber-terminal:hover {
+            border-color: var(--gold-accent) !important;
+            box-shadow: 0 16px 40px 0 rgba(245, 196, 0, 0.25) !important;
+        }
+
+        /* Floating Capsule Navbar */
+        .navbar {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            z-index: 1000;
+            padding: 0.75rem 2.5rem;
+            background: rgba(0, 31, 107, 0.4) !important;
+            backdrop-filter: blur(24px) !important;
+            -webkit-backdrop-filter: blur(24px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 50px !important;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+
+        [data-theme="light"] .navbar {
+            background: rgba(248, 246, 240, 0.65) !important;
+            border: 1px solid rgba(0, 31, 107, 0.08) !important;
+            box-shadow: 0 10px 40px rgba(0, 31, 107, 0.05) !important;
+        }
+
+        .navbar.scrolled {
+            top: 0.75rem;
+            padding: 0.5rem 2.5rem;
+            background: rgba(0, 21, 64, 0.85) !important;
+            border-color: rgba(245, 196, 0, 0.3) !important;
+            box-shadow: 0 10px 40px rgba(245, 196, 0, 0.15) !important;
+        }
+
+        [data-theme="light"] .navbar.scrolled {
+            background: rgba(248, 246, 240, 0.92) !important;
+            border-color: rgba(245, 196, 0, 0.25) !important;
+        }
+
+        /* Bios Loader Design */
+        #loader {
+            background-color: #020617 !important;
+        }
+        .loader-logo {
+            background: linear-gradient(135deg, var(--gold-accent), #c29b00) !important;
+            border-radius: 24px !important;
+            box-shadow: 0 0 30px rgba(245, 196, 0, 0.25) !important;
+        }
+        .loader-logo::after {
+            border: 2px solid var(--gold-accent) !important;
+            border-top-color: transparent !important;
+        }
+        .loader-text {
+            color: #FFFFFF !important;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .loader-subtext {
+            font-family: 'JetBrains Mono', monospace !important;
+            color: var(--gold-accent) !important;
+            font-size: 0.85rem !important;
+        }
+
+        /* Cyber Borders decoration */
+        .profile-card-premium::after,
+        .cyber-terminal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            border: 1.5px solid transparent;
+            background: linear-gradient(135deg, var(--gold-accent), transparent 40%, transparent 60%, var(--red-action)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Futuristic buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red-action), #b30000) !important;
+            border: none !important;
+            box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3) !important;
+            border-radius: 12px !important;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 25px rgba(204, 0, 0, 0.5) !important;
+            transform: translateY(-3px) scale(1.02) !important;
+        }
+        .btn-outline {
+            border-radius: 12px !important;
+            border: 2px solid var(--border-color) !important;
+        }
+        .btn-outline:hover {
+            background-color: var(--border-color) !important;
+            transform: translateY(-3px) scale(1.02) !important;
+        }
     </style>
 </head>
 <body>
@@ -4887,18 +5071,34 @@
            ============================================ */
         function initLoader() {
             let progress = 0;
+            const subtext = document.querySelector('.loader-subtext');
+            const logs = [
+                "Initializing kernel parameters...",
+                "Mounting secure databases...",
+                "Loading CSS Design assets...",
+                "Configuring NEXUS AI kernel modules...",
+                "Opening WebSocket connections...",
+                "Performing handshake authentication...",
+                "All systems nominal. Deploying UI..."
+            ];
             const interval = setInterval(function() {
-                progress += Math.random() * 15 + 5;
+                progress += Math.random() * 12 + 3;
                 if (progress >= 100) {
                     progress = 100;
                     clearInterval(interval);
+                    if (subtext) subtext.textContent = "[SYSTEM] Engine loaded successfully. Booting UI...";
                     setTimeout(function() {
                         if (DOM.loader) {
                             DOM.loader.classList.add('hidden');
                             AppState.isLoading = false;
                             document.body.style.overflow = '';
                         }
-                    }, 500);
+                    }, 600);
+                } else {
+                    if (subtext) {
+                        const logIndex = Math.min(Math.floor((progress / 100) * logs.length), logs.length - 1);
+                        subtext.textContent = "BIOS: " + logs[logIndex] + " (" + Math.floor(progress) + "%)";
+                    }
                 }
                 if (DOM.loaderProgress) {
                     DOM.loaderProgress.style.width = Math.min(progress, 100) + '%';
@@ -4906,7 +5106,7 @@
                 if (DOM.loaderPercentage) {
                     DOM.loaderPercentage.textContent = Math.min(Math.floor(progress), 100) + '%';
                 }
-            }, 200);
+            }, 120);
         }
 
         /* ============================================
