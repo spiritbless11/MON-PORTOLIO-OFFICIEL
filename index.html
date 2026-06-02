@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
@@ -898,6 +898,7 @@
             text-align: center;
             transition: all var(--transition-speed) ease;
             backdrop-filter: blur(10px);
+            color: var(--text-primary); /* Fix contrast bug in light mode */
         }
 
         .stat-card:hover {
@@ -941,6 +942,7 @@
             backdrop-filter: blur(10px);
             position: relative;
             overflow: hidden;
+            color: var(--text-primary); /* Fix contrast bug in light mode */
         }
 
         .profile-card-premium::before {
@@ -957,17 +959,17 @@
 
         .profile-avatar-container {
             position: relative;
-            width: 160px;
-            height: 160px;
+            width: 180px;
+            height: 230px;
             margin: 0 auto 1.5rem;
         }
 
         .profile-avatar {
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
+            width: 180px;
+            height: 230px;
+            border-radius: var(--border-radius-lg);
             overflow: hidden;
-            border: 4px solid var(--gold-accent);
+            border: 3px solid var(--gold-accent);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
             position: relative;
             z-index: 1;
@@ -977,6 +979,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: top center; /* Prevents cutting the head */
         }
         .profile-avatar-placeholder {
             width: 100%;
@@ -992,9 +995,9 @@
         .profile-avatar-ring {
             position: absolute;
             inset: -8px;
-            border-radius: 50%;
-            border: 2px dashed var(--gold-accent);
-            animation: spin 20s linear infinite;
+            border-radius: 28px;
+            border: 2px solid var(--gold-accent);
+            animation: pulseGold 2s ease-in-out infinite;
             opacity: 0.5;
         }
 
@@ -2394,12 +2397,13 @@
            ============================================ */
         .back-to-top {
             position: fixed;
-            bottom: 5rem;
+            bottom: 10rem;
             right: 1.5rem;
             width: 50px;
             height: 50px;
             background: linear-gradient(135deg, var(--gold-accent), var(--gold-dark));
-            border: none;            border-radius: 50%;
+            border: none;
+            border-radius: 50%;
             color: var(--navy-dark);
             cursor: pointer;
             display: flex;
@@ -2427,7 +2431,7 @@
 
         @media (min-width: 768px) {
             .back-to-top {
-                bottom: 2rem;
+                bottom: 6.5rem;
             }
         }
 
@@ -2745,8 +2749,8 @@
         .avatar-glow-ring {
             position: relative;
             width: 130px;
-            height: 130px;
-            border-radius: 50%;
+            height: 160px;
+            border-radius: 20px;
             padding: 4px;
             background: linear-gradient(135deg, var(--gold-accent), var(--navy-secondary));
             animation: pulseGold 2.5s ease-in-out infinite;
@@ -2754,8 +2758,9 @@
         .avatar-glow-ring img, .avatar-glow-ring .avatar-fallback {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
+            border-radius: 16px;
             object-fit: cover;
+            object-position: top center;
             border: 3px solid var(--bg-secondary);
         }
         .avatar-glow-ring .avatar-fallback {
@@ -2880,6 +2885,7 @@
             padding: 2rem;
             transition: all var(--transition-speed) ease;
             backdrop-filter: blur(10px);
+            color: var(--text-primary); /* Fix contrast bug in light mode */
         }
         .devis-card:hover {
             border-color: var(--border-color-hover);
@@ -3188,16 +3194,317 @@
         .whatsapp-quick-reply-btn i {
             color: #25D366;
         }
+
+        /* ============================================
+           BACKGROUND PREMIUM DESIGN SYSTEM
+           ============================================ */
+        .bg-grid-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.4;
+            pointer-events: none;
+            transition: background-image var(--transition-speed) ease;
+        }
+        .glow-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: 0.12;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatBlob 22s infinite alternate ease-in-out;
+        }
+        .glow-blob-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--gold-accent);
+            top: -100px;
+            left: -100px;
+            animation-duration: 25s;
+        }
+        .glow-blob-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--navy-secondary);
+            bottom: -150px;
+            right: -100px;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+        .glow-blob-3 {
+            width: 350px;
+            height: 350px;
+            background: var(--red-action);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(60px, -40px) scale(1.15); }
+            66% { transform: translate(-40px, 50px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* ============================================
+           AI CHATBOT WIDGET (NEXUS AI)
+           ============================================ */
+        .bot-widget {
+            position: fixed;
+            bottom: 5.5rem;
+            right: 1.5rem;
+            z-index: 10000;
+            font-family: 'Source Sans 3', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        @media (min-width: 768px) {
+            .bot-widget {
+                bottom: 2rem;
+                right: 2rem;
+            }
+        }
+        .bot-widget-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-accent), var(--gold-dark));
+            color: var(--navy-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(245, 196, 0, 0.4);
+            position: relative;
+            transition: all var(--transition-speed) ease;
+            outline: none;
+        }
+        .bot-widget-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(245, 196, 0, 0.6);
+        }
+        .bot-widget-pulse {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-accent);
+            animation: pulseGold 2s infinite;
+            pointer-events: none;
+        }
+        .bot-widget-badge {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--red-action);
+            border-radius: 50%;
+            border: 2px solid var(--bg-secondary);
+            display: block;
+        }
+        .bot-chat-box {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 320px;
+            height: 430px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10001;
+            backdrop-filter: blur(10px);
+        }
+        .bot-chat-box.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+        .bot-chat-header {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-primary));
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .bot-profile-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .bot-profile-img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gold-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy-dark);
+            font-size: 1.25rem;
+        }
+        .bot-profile-img i {
+            color: var(--navy-dark);
+        }
+        .bot-profile-details {
+            line-height: 1.2;
+        }
+        .bot-profile-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+        }
+        .bot-profile-status {
+            font-size: 0.7rem;
+            color: var(--gold-accent);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .bot-profile-status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--gold-accent);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--gold-accent);
+        }
+        .bot-chat-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color var(--transition-speed) ease;
+        }
+        .bot-chat-close:hover {
+            color: white;
+        }
+        .bot-chat-body {
+            flex: 1;
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: var(--bg-primary);
+        }
+        .bot-bubble {
+            padding: 0.85rem 1rem;
+            border-radius: 18px;
+            max-width: 85%;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            box-shadow: var(--shadow-sm);
+        }
+        .bot-bubble.bot-msg {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+        .bot-bubble.user-msg {
+            background-color: var(--navy-primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .bot-typing-indicator {
+            align-self: flex-start;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1rem;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            display: none;
+        }
+        .bot-typing-dots {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            height: 10px;
+        }
+        .bot-typing-dots span {
+            width: 6px;
+            height: 6px;
+            background-color: var(--text-muted);
+            border-radius: 50%;
+            animation: botTyping 1.4s infinite ease-in-out both;
+        }
+        .bot-typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .bot-typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes botTyping {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        .bot-quick-replies {
+            padding: 0.75rem 1.25rem;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .bot-quick-reply-btn {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        .bot-quick-reply-btn:hover {
+            border-color: var(--gold-accent);
+            background-color: rgba(245, 196, 0, 0.1);
+            transform: translateY(-1px);
+        }
+        .bot-quick-reply-btn i {
+            color: var(--gold-accent);
+            font-size: 0.85rem;
+        }
     </style>
 </head>
 <body>
+    <!-- ============================================
+         BACKGROUND PREMIUM PATTERNS & BLOBS
+         ============================================ -->
+    <div class="bg-grid-pattern"></div>
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+    <div class="glow-blob glow-blob-3"></div>
+
     <!-- ============================================
          LOADER
          ============================================ -->
     <div id="loader">
         <div class="loader-container">
             <div class="loader-logo">
-                <span>N</span>
+                <img src="https://files.catbox.moe/py1q1r.png" alt="NEXUSBLX" style="width: 55%; height: 55%; object-fit: contain;">
             </div>
             <div class="loader-text">NEXUS PRIME BLS</div>
             <div class="loader-subtext">Chargement de l'interface...</div>
@@ -3219,7 +3526,7 @@
     <nav class="navbar" id="navbar" role="navigation" aria-label="Navigation principale">
         <div class="nav-container">
             <a href="#home" class="nav-logo" aria-label="Accueil NEXUSBLX LABS">
-                <div class="nav-logo-icon">N</div>
+                <div class="nav-logo-icon"><img src="https://files.catbox.moe/py1q1r.png" alt="NEXUSBLX" style="width: 60%; height: 60%; object-fit: contain;"></div>
                 <div class="nav-logo-info">
                     <div class="nav-logo-text">NEXUSBLX LABS</div>                    <div class="nav-logo-sub">Solutions Digitales</div>
                 </div>
@@ -3319,8 +3626,7 @@
                     <!-- Avatar visible uniquement sur mobile -->
                     <div class="hero-mobile-avatar">
                         <div class="avatar-glow-ring">
-                            <img src="https://files.catbox.moe/VOTRE-LIEN.jpg" alt="BLESSING LUSAKUMUNU - NEXUSBLX LABS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="avatar-fallback">BL</div>
+                            <img src="https://files.catbox.moe/8zgzbn.jpg" alt="BLESSING LUSAKUMUNU - NEXUSBLX LABS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                         </div>
                     </div>
                     <div class="hero-badge">
@@ -3368,8 +3674,7 @@
                         <div class="profile-avatar-container">
                             <div class="profile-avatar-ring"></div>
                             <div class="profile-avatar">
-                                <img src="https://files.catbox.moe/VOTRE-LIEN.jpg" alt="BLESSING LUSAKUMUNU - NEXUSBLX LABS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="profile-avatar-placeholder">BL</div>
+                                <img src="https://files.catbox.moe/8zgzbn.jpg" alt="BLESSING LUSAKUMUNU - NEXUSBLX LABS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             </div>
                             <div class="profile-status" title="En ligne"></div>
                         </div>
@@ -3420,9 +3725,10 @@
                 <div class="about-grid">
                     <div class="about-image-container reveal">
                         <div class="about-image">
-                            <div class="about-image-placeholder">
+                             <img src="https://files.catbox.moe/8zgzbn.jpg" alt="Photo de profil de Blessing Lusakumunu" class="profile-img">
                                 <i class="fa-solid fa-laptop-code"></i>
-                                <span>Photo de profil</span>                            </div>
+                                <span>Photo de profil</span>
+                            </div>
                         </div>
                         <div class="about-floating-card">
                             <div class="about-floating-number">5+</div>
@@ -4310,7 +4616,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">
-                        <div class="footer-logo">N</div>
+                        <div class="footer-logo"><img src="https://files.catbox.moe/py1q1r.png" alt="NEXUSBLX" style="width: 60%; height: 60%; object-fit: contain;"></div>
                         <div class="footer-brand-text">NEXUSBLX LABS</div>
                     </div>
                     <p class="footer-description">
@@ -4411,7 +4717,7 @@
         <div class="whatsapp-chat-box" id="whatsapp-chat-box">
             <div class="whatsapp-chat-header">
                 <div class="whatsapp-profile-info">
-                    <div class="whatsapp-profile-img">BL</div>
+                    <div class="whatsapp-profile-img"><img src="https://files.catbox.moe/py1q1r.png" alt="NEXUSBLX" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;"></div>
                     <div class="whatsapp-profile-details">
                         <div class="whatsapp-profile-name">Blessing Lusakumunu</div>
                         <div class="whatsapp-profile-status">
@@ -4445,6 +4751,47 @@
     </div>
 
     <!-- ============================================
+         AI CHATBOT WIDGET (NEXUS AI)
+         ============================================ -->
+    <div class="bot-widget" id="bot-widget">
+        <button class="bot-widget-btn" id="bot-widget-btn" aria-label="Ouvrir l'assistant AI" onclick="toggleBotChat()">
+            <div class="bot-widget-pulse"></div>
+            <i class="fa-solid fa-robot"></i>
+            <span class="bot-widget-badge" id="bot-widget-badge"></span>
+        </button>
+        <div class="bot-chat-box" id="bot-chat-box">
+            <div class="bot-chat-header">
+                <div class="bot-profile-info">
+                    <div class="bot-profile-img">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bot-profile-details">
+                        <div class="bot-profile-name">NEXUS AI</div>
+                        <div class="bot-profile-status">
+                            <span class="bot-profile-status-dot"></span>
+                            Agent Intelligent
+                        </div>
+                    </div>
+                </div>
+                <button class="bot-chat-close" onclick="toggleBotChat()" aria-label="Fermer le chat">&times;</button>
+            </div>
+            <div class="bot-chat-body" id="bot-chat-body">
+                <!-- Messages will be injected here dynamically -->
+                <div class="bot-typing-indicator" id="bot-typing-indicator">
+                    <div class="bot-typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="bot-quick-replies" id="bot-quick-replies">
+                <!-- Quick replies will be injected here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
          JAVASCRIPT
          ============================================ -->
     <script>
@@ -4452,7 +4799,7 @@
            APPLICATION STATE & CONFIG
            ============================================ */
         const AppState = {
-            theme: 'dark',
+            theme: 'light',
             isMenuOpen: false,
             currentTestimonial: 0,
             testimonialsTotal: 3,
@@ -4533,6 +4880,7 @@
             initDevisCalculator();
             initSwipeTestimonials();
             initWhatsAppWidget();
+            initAIHelpBot();
         });
         /* ============================================
            LOADER
@@ -5068,7 +5416,8 @@
                     'Intégration d\'animations et micro-interactions haut de gamme',
                     'Optimisation SEO et performance (Core Web Vitals au maximum)'
                 ],
-                price: 'Projet personnel'
+                price: 'Projet personnel',
+                url: 'https://github.com/nexusblx'
             },
             proj_whatsapp_bot: {
                 title: 'WhatsApp Business Automation Bot',
@@ -5116,7 +5465,8 @@
                     'Filtres de recherche rapides et dédoublonnage automatique des contacts',
                     'Interface adaptative optimisée pour une utilisation rapide sur le terrain'
                 ],
-                price: 'Solution Commerciale'
+                price: 'Solution Commerciale',
+                url: 'https://github.com/nexusblx'
             },
             proj_telegram_bot: {
                 title: 'Bot Telegram de Modération Communautaire',
@@ -5134,7 +5484,14 @@
 
         window.openModal = function(key) {
             const data = modalData[key];
-            if (!data || !DOM.modal || !DOM.modalBody) return;
+            if (!data) return;
+
+            if (data.url) {
+                window.open(data.url, '_blank');
+                return;
+            }
+
+            if (!DOM.modal || !DOM.modalBody) return;
 
             DOM.modalBody.innerHTML = 
                 '<h3 class="modal-title">' + data.title + '</h3>' +
@@ -5146,7 +5503,8 @@
                 '</ul>' +
                 '<div class="modal-price">' + data.price + '</div>' +
                 '<a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="closeModal()">' +
-                    '<i class="fa-solid fa-paper-plane"></i> DEMANDER CE SERVICE' +                '</a>';
+                    '<i class="fa-solid fa-paper-plane"></i> DEMANDER CE SERVICE' +
+                '</a>';
 
             DOM.modal.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -5736,6 +6094,167 @@
             window.open('https://wa.me/243992835669?text=' + encodeURIComponent(text), '_blank');
             toggleWhatsAppChat(); // Close chat box
         };
+
+        /* ============================================
+           AI CHATBOT WIDGET (NEXUS AI) LOGIC
+           ============================================ */
+        const botResponses = {
+            menu: {
+                text: "Que souhaitez-vous savoir sur mes services ou mon profil ? 🤖",
+                options: [
+                    { text: "📱 Compétences & Technologies", next: "skills" },
+                    { text: "💼 Tarifs & Simulateur Devis", next: "pricing" },
+                    { text: "🚀 Projets & Réalisations", next: "projects" },
+                    { text: "📞 Discuter en Direct", next: "contact" }
+                ]
+            },
+            skills: {
+                text: "En tant que développeur full-stack chez **NEXUSBLX LABS**, je maîtrise :\n- **Frontend** : HTML5, CSS3, JavaScript (React, Tailwind CSS)\n- **Backend** : Node.js (Express), PHP, Python\n- **Bases de données** : MySQL, PostgreSQL, MongoDB\n- **Cybersécurité** : hacking éthique, audit de sécurité",
+                options: [
+                    { text: "🚀 Voir les projets", next: "projects" },
+                    { text: "💼 Estimer un tarif", next: "pricing" },
+                    { text: "⬅️ Menu principal", next: "menu" }
+                ]
+            },
+            pricing: {
+                text: "Les projets sont facturés au forfait pour plus de transparence. Vous pouvez utiliser le **Simulateur interactif de Devis** sur ce site pour obtenir une estimation immédiate, ou me contacter sur WhatsApp pour un devis personnalisé !",
+                options: [
+                    { text: "🧮 Aller au simulateur", next: "go_devis" },
+                    { text: "💬 WhatsApp direct", next: "go_whatsapp" },
+                    { text: "⬅️ Menu principal", next: "menu" }
+                ]
+            },
+            projects: {
+                text: "J'ai réalisé plus de 50 projets ! Notamment des **Bots WhatsApp professionnels**, des **scripts de Cybersécurité**, et des **applications web**. Les projets marqués comme *Web* s'ouvriront directement si vous cliquez dessus !",
+                options: [
+                    { text: "📂 Aller aux projets", next: "go_portfolio" },
+                    { text: "⬅️ Menu principal", next: "menu" }
+                ]
+            },
+            contact: {
+                text: "Vous pouvez m'écrire via le formulaire en bas du site, m'envoyer un email, ou me joindre instantanément sur WhatsApp !",
+                options: [
+                    { text: "💬 WhatsApp en direct", next: "go_whatsapp" },
+                    { text: "📧 Envoyer un e-mail", next: "go_email" },
+                    { text: "⬅️ Menu principal", next: "menu" }
+                ]
+            }
+        };
+
+        let botInitialized = false;
+
+        function initAIHelpBot() {
+            setTimeout(function() {
+                const badge = document.getElementById('bot-widget-badge');
+                if (badge) {
+                    badge.style.display = 'block';
+                }
+            }, 8000);
+        }
+
+        window.toggleBotChat = function() {
+            const chatBox = document.getElementById('bot-chat-box');
+            const badge = document.getElementById('bot-widget-badge');
+            
+            if (chatBox) {
+                chatBox.classList.toggle('active');
+                if (chatBox.classList.contains('active')) {
+                    if (badge) badge.style.display = 'none';
+                    if (!botInitialized) {
+                        botInitialized = true;
+                        sendBotMessage("Bonjour ! Je suis **NEXUS AI**, l'assistant intelligent de Blessing. 🤖 Comment puis-je vous aider aujourd'hui ?", "menu");
+                    }
+                }
+            }
+        };
+
+        function sendBotMessage(text, menuKey) {
+            const body = document.getElementById('bot-chat-body');
+            const indicator = document.getElementById('bot-typing-indicator');
+            if (!body || !indicator) return;
+
+            // Show typing indicator
+            indicator.style.display = 'block';
+            body.scrollTop = body.scrollHeight;
+
+            setTimeout(function() {
+                indicator.style.display = 'none';
+                
+                const bubble = document.createElement('div');
+                bubble.className = 'bot-bubble bot-msg';
+                bubble.innerHTML = formatMarkdown(text);
+                body.insertBefore(bubble, indicator);
+                
+                body.scrollTop = body.scrollHeight;
+
+                if (menuKey && botResponses[menuKey]) {
+                    renderBotQuickReplies(botResponses[menuKey].options);
+                }
+            }, 1000 + Math.random() * 500);
+        }
+
+        function renderBotQuickReplies(options) {
+            const repliesContainer = document.getElementById('bot-quick-replies');
+            if (!repliesContainer) return;
+
+            repliesContainer.innerHTML = '';
+            options.forEach(function(opt) {
+                const btn = document.createElement('button');
+                btn.className = 'bot-quick-reply-btn';
+                btn.innerHTML = '<i class="fa-solid fa-angle-right"></i> <span>' + opt.text + '</span>';
+                btn.onclick = function() {
+                    handleBotUserChoice(opt.text, opt.next);
+                };
+                repliesContainer.appendChild(btn);
+            });
+        }
+
+        function handleBotUserChoice(text, nextKey) {
+            const body = document.getElementById('bot-chat-body');
+            const indicator = document.getElementById('bot-typing-indicator');
+            if (!body || !indicator) return;
+
+            // Render User bubble
+            const userBubble = document.createElement('div');
+            userBubble.className = 'bot-bubble user-msg';
+            userBubble.textContent = text;
+            body.insertBefore(userBubble, indicator);
+            body.scrollTop = body.scrollHeight;
+
+            // Clear replies during typing
+            const repliesContainer = document.getElementById('bot-quick-replies');
+            if (repliesContainer) repliesContainer.innerHTML = '';
+
+            // Process action or next step
+            if (nextKey === 'go_devis') {
+                toggleBotChat();
+                document.getElementById('devis').scrollIntoView({ behavior: 'smooth' });
+                showToast("Redirection vers le simulateur interactif...", "info");
+            } else if (nextKey === 'go_whatsapp') {
+                window.open('https://wa.me/243992835669?text=' + encodeURIComponent("Bonjour Blessing ! 👋 J'ai discuté avec votre assistant AI et je souhaite vous contacter en direct."), '_blank');
+                toggleBotChat();
+            } else if (nextKey === 'go_portfolio') {
+                toggleBotChat();
+                document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+                showToast("Redirection vers la section Projets...", "info");
+            } else if (nextKey === 'go_email') {
+                window.open('mailto:blessinglusakumunu@gmail.com?subject=Contact%20depuis%20le%20Portfolio', '_blank');
+                toggleBotChat();
+            } else {
+                const response = botResponses[nextKey];
+                if (response) {
+                    sendBotMessage(response.text, nextKey);
+                }
+            }
+        }
+
+        function formatMarkdown(text) {
+            // Very simple formatter for bold and list bullets
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n- (.*?)/g, '<br>• $1')
+                .replace(/\n/g, '<br>');
+        }
 
         /* ============================================
            SWIPE GESTURES FOR TESTIMONIALS (MOBILE)
