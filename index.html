@@ -164,7 +164,7 @@
             --navbar-bg: rgba(248, 246, 240, 0.95);
             --bottom-nav-bg: rgba(248, 246, 240, 0.98);
             --section-alt-bg: #FFFFFF;
-            --footer-bg: rgba(0, 21, 64, 0.95);
+            --footer-bg: #F0EDE5;
         }
 
         /* ============================================
@@ -3536,8 +3536,7 @@
         [data-theme="light"] .testimonial-card,
         [data-theme="light"] .devis-card,
         [data-theme="light"] .contact-info-card,
-        [data-theme="light"] .contact-form-card,
-        [data-theme="light"] .cyber-terminal {
+        [data-theme="light"] .contact-form-card {
             background: rgba(0, 31, 107, 0.03) !important;
             border: 1px solid rgba(0, 31, 107, 0.08) !important;
             box-shadow: 0 8px 32px 0 rgba(0, 31, 107, 0.06) !important;
@@ -3670,6 +3669,220 @@
         .btn-outline:hover {
             background-color: var(--border-color) !important;
             transform: translateY(-3px) scale(1.02) !important;
+        }
+
+        /* ==========================================================================
+           CUSTOM STYLE OVERRIDES (ACCESSIBILITY & PREMIUM FINISHES)
+           ========================================================================== */
+        
+        /* 1. Body Radial Backgrounds */
+        body {
+            background: radial-gradient(circle at 50% 50%, var(--bg-primary) 0%, var(--bg-secondary) 100%) !important;
+        }
+        [data-theme="light"] body {
+            background: radial-gradient(circle at 50% 50%, #F8F6F0 0%, #E9E6DD 100%) !important;
+        }
+        [data-theme="dark"] body {
+            background: radial-gradient(circle at 50% 50%, #001F6B 0%, #001238 100%) !important;
+        }
+
+        /* 2. Cyber Terminal Always Dark Override */
+        .cyber-terminal {
+            background: rgba(0, 12, 35, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #FFFFFF !important;
+        }
+        .cyber-terminal .terminal-body {
+            color: #FFFFFF !important;
+        }
+        .cyber-terminal .terminal-input {
+            color: #FFFFFF !important;
+        }
+        .cyber-terminal .terminal-line.system {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* 3. Light Mode Footer Adaptability */
+        [data-theme="light"] .footer {
+            background-color: var(--footer-bg) !important;
+            border-top: 2px solid var(--gold-accent) !important;
+        }
+        [data-theme="light"] .footer-brand-text {
+            color: var(--navy-primary) !important;
+        }
+        [data-theme="light"] .footer-description {
+            color: var(--text-secondary) !important;
+        }
+        [data-theme="light"] .footer-social-link {
+            background-color: rgba(0, 31, 107, 0.05) !important;
+            border-color: rgba(0, 31, 107, 0.15) !important;
+            color: var(--navy-primary) !important;
+        }
+        [data-theme="light"] .footer-social-link:hover {
+            background-color: var(--gold-accent) !important;
+            color: var(--navy-dark) !important;
+        }
+        [data-theme="light"] .footer-column-title {
+            color: var(--navy-primary) !important;
+        }
+        [data-theme="light"] .footer-links a {
+            color: var(--text-secondary) !important;
+        }
+        [data-theme="light"] .footer-links a:hover {
+            color: var(--gold-accent) !important;
+        }
+        [data-theme="light"] .footer-newsletter-input {
+            background-color: var(--input-bg) !important;
+            border-color: var(--input-border) !important;
+            color: var(--text-primary) !important;
+        }
+        [data-theme="light"] .footer-newsletter-input::placeholder {
+            color: var(--text-muted) !important;
+        }
+        [data-theme="light"] .footer-bottom {
+            border-top: 1px solid var(--border-color) !important;
+        }
+        [data-theme="light"] .footer-copyright {
+            color: var(--text-muted) !important;
+        }
+        [data-theme="light"] .footer-status {
+            color: var(--text-secondary) !important;
+        }
+
+        /* 4. Light Mode Menu Overlay Adaptability */
+        [data-theme="light"] .menu-overlay {
+            background-color: rgba(248, 246, 240, 0.98) !important;
+        }
+
+        /* 5. Accessibility Link & Badge Contrasts in Light Mode */
+        [data-theme="light"] .service-link {
+            color: var(--text-primary) !important;
+        }
+        [data-theme="light"] .service-link:hover {
+            color: var(--gold-accent) !important;
+        }
+        [data-theme="light"] .badge-popular,
+        [data-theme="light"] .portfolio-tag {
+            color: var(--navy-primary) !important;
+            background-color: rgba(245, 196, 0, 0.22) !important;
+            border: 1px solid rgba(245, 196, 0, 0.5) !important;
+        }
+
+        /* 6. Profile Image Dimensions & Ratios */
+        .about-image {
+            height: 580px !important;
+        }
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: var(--border-radius-lg);
+            transition: transform var(--transition-speed) ease;
+        }
+        .about-image:hover .profile-img {
+            transform: scale(1.04);
+        }
+        .about-image i, .about-image span {
+            display: none !important;
+        }
+
+        /* 7. Circular Hamburger & Centered Close State */
+        .hamburger-btn {
+            border-radius: 50% !important;
+            width: 44px !important;
+            height: 44px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 4px !important;
+            padding: 0 !important;
+        }
+        .hamburger-btn .bar {
+            width: 18px !important;
+            height: 2px !important;
+            background-color: var(--text-primary) !important;
+            border-radius: 1px !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            transform-origin: center !important;
+        }
+        .hamburger-btn.active .bar:nth-child(1) {
+            transform: translateY(6px) rotate(45deg) !important;
+            background-color: var(--gold-accent) !important;
+        }
+        .hamburger-btn.active .bar:nth-child(2) {
+            opacity: 0 !important;
+            transform: scaleX(0) !important;
+        }
+        .hamburger-btn.active .bar:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg) !important;
+            background-color: var(--gold-accent) !important;
+        }
+
+        /* 8. Mobile Navbar Capsule & Spacings */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.5rem 1rem !important;
+                width: 95% !important;
+                top: 1rem !important;
+            }
+            .nav-container {
+                padding: 0 !important;
+            }
+            .nav-logo-sub {
+                display: none !important;
+            }
+            .nav-logo-text {
+                font-size: 1rem !important;
+            }
+            .nav-logo-icon {
+                width: 38px !important;
+                height: 38px !important;
+                font-size: 1.1rem !important;
+            }
+            .about-image {
+                height: 420px !important;
+            }
+        }
+
+        /* 9. Card Image Layouts & Hover Zoom */
+        .service-image-container {
+            width: 100%;
+            height: 140px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        .service-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-speed) ease;
+        }
+        .service-card:hover .service-card-img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.08) rotate(1deg);
+        }
+
+        .testimonial-avatar {
+            overflow: hidden !important;
+        }
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
     </style>
 </head>
@@ -3874,7 +4087,7 @@
                             </div>
                             <div class="profile-info-item">
                                 <i class="fa-solid fa-birthday-cake"></i>
-                                <span>18 ans 🇨</span>
+                                <span>18 ans </span>
                             </div>
                             <div class="profile-info-item">
                                 <i class="fa-solid fa-phone"></i>
@@ -3909,11 +4122,9 @@
                 <div class="about-grid">
                     <div class="about-image-container reveal">
                         <div class="about-image">
-                             <img src="https://files.catbox.moe/8zgzbn.jpg" alt="Photo de profil de Blessing Lusakumunu" class="profile-img">
-                                <i class="fa-solid fa-laptop-code"></i>
-                                <span>Photo de profil</span>
-                            </div>
+                            <img src="https://files.catbox.moe/8zgzbn.jpg" alt="Photo de profil de Blessing Lusakumunu" class="profile-img">
                         </div>
+                    </div>
                         <div class="about-floating-card">
                             <div class="about-floating-number">5+</div>
                             <div class="about-floating-text">Années d'expérience</div>
@@ -3977,6 +4188,9 @@
                 </div>
                 <div class="services-grid">
                     <div class="service-card reveal reveal-delay-1">
+                        <div class="service-image-container">
+                            <img src="https://files.catbox.moe/py1q1r.png" class="service-card-img" alt="Développement Web">
+                        </div>
                         <div class="service-icon icon-gold">
                             <i class="fa-solid fa-code"></i>
                         </div>
@@ -3994,6 +4208,9 @@
                         </a>
                     </div>
                     <div class="service-card reveal reveal-delay-2">
+                        <div class="service-image-container">
+                            <img src="https://files.catbox.moe/py1q1r.png" class="service-card-img" alt="Cybersécurité">
+                        </div>
                         <div class="service-icon icon-red">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
@@ -4009,7 +4226,11 @@
                         <a href="javascript:void(0)" class="service-link" onclick="openModal('security')">
                             En savoir plus <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                    </div>                    <div class="service-card reveal reveal-delay-3">
+                    </div>
+                    <div class="service-card reveal reveal-delay-3">
+                        <div class="service-image-container">
+                            <img src="https://files.catbox.moe/py1q1r.png" class="service-card-img" alt="Bots & Automatisation">
+                        </div>
                         <div class="service-icon icon-blue">
                             <i class="fa-solid fa-robot"></i>
                         </div>
@@ -4027,6 +4248,9 @@
                         </a>
                     </div>
                     <div class="service-card reveal reveal-delay-4">
+                        <div class="service-image-container">
+                            <img src="https://files.catbox.moe/py1q1r.png" class="service-card-img" alt="Réseaux & Infrastructure">
+                        </div>
                         <div class="service-icon icon-purple">
                             <i class="fa-solid fa-network-wired"></i>
                         </div>
@@ -4043,6 +4267,9 @@
                         </a>
                     </div>
                     <div class="service-card reveal reveal-delay-5">
+                        <div class="service-image-container">
+                            <img src="https://files.catbox.moe/py1q1r.png" class="service-card-img" alt="Applications Mobiles">
+                        </div>
                         <div class="service-icon icon-green">
                             <i class="fa-brands fa-android"></i>
                         </div>
@@ -4058,7 +4285,11 @@
                             En savoir plus <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
-                    <div class="service-card reveal reveal-delay-6">                        <div class="service-icon icon-cyan">
+                    <div class="service-card reveal reveal-delay-6">
+                        <div class="service-image-container">
+                            <img src="https://files.catbox.moe/py1q1r.png" class="service-card-img" alt="Formation & Coaching">
+                        </div>
+                        <div class="service-icon icon-cyan">
                             <i class="fa-solid fa-graduation-cap"></i>
                         </div>
                         <h3 class="service-title">Formation & Coaching</h3>
@@ -4099,7 +4330,7 @@
                 <div class="portfolio-grid" id="portfolio-grid">
                     <div class="portfolio-card reveal" data-category="web" onclick="openModal('proj_portfolio')">
                         <div class="portfolio-image">
-                            <i class="fa-solid fa-globe"></i>
+                            <img src="https://files.catbox.moe/5gqqtb.png" class="portfolio-img" alt="Site de Restaurant">
                             <div class="portfolio-overlay">
                                 <div class="portfolio-overlay-btn">
                                     <i class="fa-solid fa-eye"></i>
@@ -4108,8 +4339,8 @@
                         </div>
                         <div class="portfolio-info">
                             <span class="portfolio-tag">DÉVELOPPEMENT WEB</span>
-                            <h3 class="portfolio-title">Portfolio Professionnel</h3>
-                            <p class="portfolio-desc">Site portfolio moderne et responsive avec animations fluides et design premium.</p>
+                            <h3 class="portfolio-title">Site de Restaurant</h3>
+                            <p class="portfolio-desc">Site web gastronomique immersif avec menu en ligne interactif et système de réservation.</p>
                             <div class="portfolio-tech">
                                 <span class="portfolio-tech-tag">HTML5</span>
                                 <span class="portfolio-tech-tag">CSS3</span>
@@ -4120,7 +4351,7 @@
                     </div>
                     <div class="portfolio-card reveal reveal-delay-1" data-category="bot" onclick="openModal('proj_whatsapp_bot')">
                         <div class="portfolio-image">
-                            <i class="fa-brands fa-whatsapp"></i>
+                            <img src="https://files.catbox.moe/py1q1r.png" class="portfolio-img" alt="WhatsApp Business Bot">
                             <div class="portfolio-overlay">
                                 <div class="portfolio-overlay-btn">
                                     <i class="fa-solid fa-eye"></i>
@@ -4140,7 +4371,7 @@
                     </div>
                     <div class="portfolio-card reveal reveal-delay-2" data-category="security" onclick="openModal('proj_audit_tool')">
                         <div class="portfolio-image">
-                            <i class="fa-solid fa-lock"></i>
+                            <img src="https://files.catbox.moe/py1q1r.png" class="portfolio-img" alt="Outil d'Audit de Sécurité">
                             <div class="portfolio-overlay">
                                 <div class="portfolio-overlay-btn">
                                     <i class="fa-solid fa-eye"></i>
@@ -4160,7 +4391,7 @@
                     </div>
                     <div class="portfolio-card reveal reveal-delay-3" data-category="app" onclick="openModal('proj_student_app')">
                         <div class="portfolio-image">
-                            <i class="fa-solid fa-mobile-screen"></i>
+                            <img src="https://files.catbox.moe/py1q1r.png" class="portfolio-img" alt="App de Gestion Étudiante">
                             <div class="portfolio-overlay">
                                 <div class="portfolio-overlay-btn">
                                     <i class="fa-solid fa-eye"></i>
@@ -4180,7 +4411,7 @@
                     </div>
                     <div class="portfolio-card reveal reveal-delay-4" data-category="web" onclick="openModal('proj_vcf_system')">
                         <div class="portfolio-image">
-                            <i class="fa-solid fa-database"></i>
+                            <img src="https://files.catbox.moe/t4ajg6.png" class="portfolio-img" alt="Système de Gestion VCF">
                             <div class="portfolio-overlay">
                                 <div class="portfolio-overlay-btn">
                                     <i class="fa-solid fa-eye"></i>
@@ -4200,7 +4431,7 @@
                     </div>
                     <div class="portfolio-card reveal reveal-delay-5" data-category="bot" onclick="openModal('proj_telegram_bot')">
                         <div class="portfolio-image">
-                            <i class="fa-brands fa-telegram"></i>
+                            <img src="https://files.catbox.moe/py1q1r.png" class="portfolio-img" alt="Bot de Modération">
                             <div class="portfolio-overlay">
                                 <div class="portfolio-overlay-btn">
                                     <i class="fa-solid fa-eye"></i>
@@ -4523,7 +4754,9 @@
                             Blessing a développé un bot WhatsApp incroyable pour mon entreprise. Le service est rapide, professionnel et le résultat dépasse mes attentes. Je recommande vivement NEXUSBLX LABS !
                         </p>
                         <div class="testimonial-author">
-                            <div class="testimonial-avatar">JM</div>
+                            <div class="testimonial-avatar">
+                                <img src="https://files.catbox.moe/py1q1r.png" alt="Jean-Marie K.">
+                            </div>
                             <div>
                                 <div class="testimonial-name">Jean-Marie K.</div>
                                 <div class="testimonial-role">Entrepreneur - Kinshasa</div>
@@ -4535,14 +4768,17 @@
                         <div class="testimonial-stars">
                             <i class="fa-solid fa-star"></i>
                             <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                             <i class="fa-solid fa-star"></i>
                         </div>
                         <p class="testimonial-text">
                             Un développeur exceptionnel ! Son site web a transformé notre présence en ligne. Design magnifique, performance optimale et un support technique impeccable.
                         </p>
                         <div class="testimonial-author">
-                            <div class="testimonial-avatar">PM</div>
+                            <div class="testimonial-avatar">
+                                <img src="https://files.catbox.moe/py1q1r.png" alt="Patrick M.">
+                            </div>
                             <div>
                                 <div class="testimonial-name">Patrick M.</div>
                                 <div class="testimonial-role">Directeur - ONG RDC</div>
@@ -4562,7 +4798,9 @@
                             La formation en cybersécurité que j'ai suivie avec Blessing était excellente. Pédagogue, patient et très compétent. J'ai appris énormément en peu de temps.
                         </p>
                         <div class="testimonial-author">
-                            <div class="testimonial-avatar">SL</div>
+                            <div class="testimonial-avatar">
+                                <img src="https://files.catbox.moe/py1q1r.png" alt="Sarah L.">
+                            </div>
                             <div>
                                 <div class="testimonial-name">Sarah L.</div>
                                 <div class="testimonial-role">Étudiante - UK Kisantu</div>
@@ -4718,7 +4956,7 @@
                             </div>
                             <i class="fa-solid fa-arrow-right contact-item-arrow"></i>
                         </a>
-                        <a href="mailto:contact@nexusblxlabs.dev" class="contact-item">
+                        <a href="mailto:blessinglusakumunu1@gmail.com" class="contact-item">
                             <div class="contact-icon icon-email">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
@@ -5145,8 +5383,9 @@
             if (!canvas) return;
 
             const ctx = canvas.getContext('2d');
-            let particles = [];
+            let bubbles = [];
             let animationId;
+            let mouse = { x: null, y: null, radius: 180 };
 
             function resize() {
                 canvas.width = window.innerWidth;
@@ -5156,53 +5395,118 @@
             resize();
             window.addEventListener('resize', resize);
 
-            const particleCount = Math.min(50, Math.floor(window.innerWidth / 30));
+            // Track mouse movements for interactivity
+            window.addEventListener('mousemove', function(e) {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
 
-            for (let i = 0; i < particleCount; i++) {
-                particles.push({
+            window.addEventListener('mouseleave', function() {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            // RGB color mappings for the brand palette
+            const colors = [
+                { r: 245, g: 196, b: 0 },   // Gold (#F5C400)
+                { r: 0, g: 71, b: 171 },    // Royal Blue (#0047AB)
+                { r: 204, g: 0, b: 0 },     // Red (#CC0000)
+                { r: 0, g: 31, b: 107 }     // Dark Blue (#001F6B)
+            ];
+
+            const bubbleCount = Math.min(22, Math.floor(window.innerWidth / 60));
+
+            for (let i = 0; i < bubbleCount; i++) {
+                const colorObj = colors[Math.floor(Math.random() * colors.length)];
+                bubbles.push({
                     x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    size: Math.random() * 2 + 0.5,
-                    speedX: (Math.random() - 0.5) * 0.3,
-                    speedY: (Math.random() - 0.5) * 0.3,
-                    opacity: Math.random() * 0.5 + 0.1,
+                    y: Math.random() * canvas.height + canvas.height, // start below or spread
+                    radius: Math.random() * 50 + 30, // 30px to 80px
+                    speedY: Math.random() * 0.4 + 0.15, // float upwards
+                    swaySpeed: Math.random() * 0.005 + 0.002,
+                    swayRange: Math.random() * 1.5 + 0.5,
+                    angle: Math.random() * Math.PI * 2,
+                    color: colorObj,
+                    baseAlpha: Math.random() * 0.09 + 0.06, // very subtle transparency
+                    alphaPulse: Math.random() * 0.002 + 0.001,
+                    pulseDir: Math.random() > 0.5 ? 1 : -1,
+                    currentAlpha: 0.07,
+                    vx: 0,
+                    vy: 0
                 });
             }
 
+            // Adjust Y-start to spread out initially
+            bubbles.forEach(function(b, idx) {
+                b.y = Math.random() * canvas.height;
+                b.currentAlpha = b.baseAlpha;
+            });
+
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                particles.forEach(function(p) {
-                    p.x += p.speedX;
-                    p.y += p.speedY;
 
-                    if (p.x < 0) p.x = canvas.width;
-                    if (p.x > canvas.width) p.x = 0;
-                    if (p.y < 0) p.y = canvas.height;
-                    if (p.y > canvas.height) p.y = 0;
+                // Get current theme to adjust overall opacity/blend
+                const theme = document.documentElement.getAttribute('data-theme') || 'light';
+                const opacityMultiplier = theme === 'light' ? 0.6 : 1.0;
+
+                bubbles.forEach(function(b) {
+                    // Update sway angle and apply upward float
+                    b.angle += b.swaySpeed;
+                    
+                    // Base movements
+                    let targetX = Math.sin(b.angle) * b.swayRange;
+                    let targetY = -b.speedY;
+
+                    // Mouse Interaction (repulsion)
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = b.x - mouse.x;
+                        const dy = b.y - mouse.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < mouse.radius) {
+                            // Calculate repulsion force
+                            const force = (mouse.radius - dist) / mouse.radius;
+                            const angle = Math.atan2(dy, dx);
+                            
+                            // Push bubble away
+                            b.vx += Math.cos(angle) * force * 1.5;
+                            b.vy += Math.sin(angle) * force * 1.5;
+                        }
+                    }
+
+                    // Apply velocities and damp them
+                    b.x += targetX + b.vx;
+                    b.y += targetY + b.vy;
+                    b.vx *= 0.95;
+                    b.vy *= 0.95;
+
+                    // Boundaries reset (float from bottom up)
+                    if (b.y < -b.radius) {
+                        b.y = canvas.height + b.radius;
+                        b.x = Math.random() * canvas.width;
+                    }
+                    if (b.x < -b.radius) b.x = canvas.width + b.radius;
+                    if (b.x > canvas.width + b.radius) b.x = -b.radius;
+
+                    // Opacity pulsing
+                    b.currentAlpha += b.alphaPulse * b.pulseDir;
+                    if (b.currentAlpha > b.baseAlpha * 1.3 || b.currentAlpha < b.baseAlpha * 0.7) {
+                        b.pulseDir *= -1;
+                    }
+
+                    // Render beautiful soft radial gradient orb
+                    const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.radius);
+                    const alpha = Math.max(0.01, b.currentAlpha * opacityMultiplier);
+                    grad.addColorStop(0, 'rgba(' + b.color.r + ',' + b.color.g + ',' + b.color.b + ',' + alpha + ')');
+                    grad.addColorStop(0.5, 'rgba(' + b.color.r + ',' + b.color.g + ',' + b.color.b + ',' + (alpha * 0.4) + ')');
+                    grad.addColorStop(1, 'rgba(' + b.color.r + ',' + b.color.g + ',' + b.color.b + ',0)');
+
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(245, 196, 0, ' + p.opacity + ')';
+                    ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
                     ctx.fill();
                 });
 
-                // Draw connections
-                for (let i = 0; i < particles.length; i++) {
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const dx = particles[i].x - particles[j].x;
-                        const dy = particles[i].y - particles[j].y;
-                        const distance = Math.sqrt(dx * dx + dy * dy);
-
-                        if (distance < 150) {
-                            ctx.beginPath();
-                            ctx.moveTo(particles[i].x, particles[i].y);
-                            ctx.lineTo(particles[j].x, particles[j].y);
-                            ctx.strokeStyle = 'rgba(245, 196, 0, ' + (0.1 * (1 - distance / 150)) + ')';
-                            ctx.lineWidth = 0.5;
-                            ctx.stroke();
-                        }
-                    }
-                }
 
                 animationId = requestAnimationFrame(animate);
             }
@@ -5607,16 +5911,16 @@
                 price: '50$ par heure'
             },
             proj_portfolio: {
-                title: 'Site Web Gastronomique Premium',
-                desc: 'Développement d\'une plateforme digitale immersive pour un restaurant, conçue pour valoriser l\'identité culinaire et faciliter les réservations directes.',
+                title: 'Site de Restaurant Gastronomique',
+                desc: 'Développement d\'une plateforme digitale immersive pour un restaurant haut de gamme, conçue pour valoriser l\'identité culinaire et faciliter les réservations directes en ligne.',
                 features: [
-                    'Design responsive ultra-optimisé pour les smartphones (mobile-first)',
-                    'Animations interactives : Terminal de cybersécurité, calculateur de devis',
-                    'Structure sémantique HTML5 & styles CSS fluides',
-                    'Intégration d\'animations et micro-interactions haut de gamme',
-                    'Optimisation SEO et performance (Core Web Vitals au maximum)'
+                    'Menu gastronomique interactif avec visuels haute définition et allergènes',
+                    'Formulaire de réservation de table en ligne avec confirmation automatique',
+                    'Panier d\'achat et commande à emporter ou en livraison intégrés',
+                    'Design responsive haut de gamme (optimisé mobile-first)',
+                    'Optimisation SEO locale poussée pour attirer les clients de proximité'
                 ],
-                price: 'Projet personnel',
+                price: 'À partir de 350$',
                 url: 'https://maquette-site-restaurant.vercel.app'
             },
             proj_whatsapp_bot: {
